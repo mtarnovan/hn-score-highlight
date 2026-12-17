@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Hacker News Score Highlighter",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Highlight Hacker News scores with a choice of three gradients and automatic text contrast.",
   "action": {
     "default_title": "Choose a score gradient",
@@ -13,5 +13,7 @@
       "js": ["palettes.js", "content.js"]
     }
   ],
-  "permissions": ["storage"]
+  "background": { "service_worker": "background.js" },
+  "host_permissions": ["https://news.ycombinator.com/*"],
+  "permissions": ["storage", "scripting"]
 }

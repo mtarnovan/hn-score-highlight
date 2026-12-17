@@ -1,4 +1,4 @@
-const scorePalette = (() => {
+globalThis.scorePalette ??= (() => {
     // Fixed point counts keep list and discussion badges identical. Wider
     // intervals at the top leave more of the gradient for everyday scores.
     const stops = [0, 100, 250, 350, 600, 1000, 2000, 4000];

@@ -23,8 +23,10 @@ Extract [the latest release](https://github.com/mtarnovan/hn-score-highlight/rel
 to a permanent folder. Open `chrome://extensions`, enable Developer mode,
 click **Load unpacked** and select the folder containing `manifest.json`.
 
-To update, replace the files in the same folder, click **Reload** on the
-extension card and refresh any open Hacker News tabs.
+To update, replace the files in the same folder and click **Reload** on the
+extension card. The extension uses Chrome’s scripting permission to reconnect
+the highlighter to open Hacker News tabs without refreshing the pages.
+Its host permission covers only `https://news.ycombinator.com/*`.
 
 ## Tests
 
