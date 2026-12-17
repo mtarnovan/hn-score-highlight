@@ -5,6 +5,8 @@ changes fastest in the first few hundred points and reaches its darkest shade
 at 4,000 points. Higher scores keep that color. Text switches between black
 and white using CSS `contrast-color()` with a fallback for older browsers.
 
+[![Hacker News front page with Classic score badges ranging from pale blue-grey at 37 points to orange at 1,012 points](docs/classic.png)](docs/classic-full.png)
+
 ## Choose a gradient
 
 Click **Hacker News Score Highlighter** in Chrome’s Extensions menu. Pick
