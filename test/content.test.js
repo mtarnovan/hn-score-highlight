@@ -34,6 +34,17 @@ test('a story keeps its color alone, among ties, or next to an outlier', () => {
     assert.equal(new Set([low, mid, high].map(s => s.backgroundColor)).size, 3);
 });
 
+for (const [name, expected] of Object.entries({
+    Classic: ['rgb(220, 230, 236)', 'rgb(181, 205, 219)', 'rgb(231, 123, 67)', 'rgb(190, 17, 30)'],
+    Ocean:   ['rgb(215, 233, 227)', 'rgb(182, 217, 205)', 'rgb(57, 148, 188)', 'rgb(35, 77, 145)'],
+    Ember:   ['rgb(239, 229, 210)', 'rgb(234, 213, 173)', 'rgb(214, 103, 80)', 'rgb(163, 41, 73)'],
+})) {
+    test(name + ' keeps common scores muted and emphasizes high scores', () => {
+        const labels = [100, 250, 1000, 2000].map(n => n + ' points');
+        assert.deepEqual(render(labels, false, name).map(style => style.backgroundColor), expected);
+    });
+}
+
 test('handles singular labels, missing scores and the top of the scale', () => {
     assert.deepEqual(render([]), []);
     const [one, missing, cap, above] = render(['1 point', 'hidden', '4000 points', '9999 points'], true);

@@ -1,11 +1,11 @@
-const scorePalette = (() => {
+globalThis.scorePalette ??= (() => {
     // Fixed point counts keep list and discussion badges identical. Wider
     // intervals at the top leave more of the gradient for everyday scores.
-    const stops = [0, 50, 125, 250, 500, 1000, 2000, 4000];
+    const stops = [0, 100, 250, 350, 600, 1000, 2000, 4000];
     const palettes = {
-        Classic: ['d6efff', '86ccff', 'aaaafa', 'e28dc4', 'ff7857', 'ec3523', 'be111e', '880c1b'],
-        Ocean:   ['defbee', '92ebd3', '42d2c8', '15aec7', '1986be', '265aaf', '263b89', '141f53'],
-        Ember:   ['fff4c9', 'ffdc79', 'ffb436', 'ff8729', 'e94c23', 'bd203f', '851745', '4c1133'],
+        Classic: ['edf0ef', 'dce6ec', 'b5cddb', 'f1dbc5', 'edb783', 'e77b43', 'be111e', '880c1b'],
+        Ocean:   ['ecf1ed', 'd7e9e3', 'b6d9cd', 'a4d1cd', '71b9c3', '3994bc', '234d91', '141f53'],
+        Ember:   ['f3efe6', 'efe5d2', 'ead5ad', 'eac58c', 'e7a166', 'd66750', 'a32949', '4c1133'],
     };
     const names = Object.keys(palettes);
     const colors = Object.fromEntries(names.map(name => [
