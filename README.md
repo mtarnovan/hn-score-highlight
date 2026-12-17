@@ -31,3 +31,6 @@ Its host permission covers only `https://news.ycombinator.com/*`.
 ## Tests
 
 Run `node --test` with Node.js 20 or newer. No packages are required.
+
+GitHub Actions runs the suite on pull requests and pushes to `main`.
+Only a passing push to `main` publishes the latest extension ZIP.
