@@ -8,9 +8,13 @@ and white using CSS `contrast-color()` with a fallback for older browsers.
 ## Choose a gradient
 
 Click **Hacker News Score Highlighter** in Chrome’s Extensions menu. Pick
-**Classic** (blue to red, the default), **Ocean** (mint to navy), or **Ember**
+**Classic** (the default), **Ocean** (mint to navy), or **Ember**
 (gold to plum). The selection updates open HN tabs and is saved locally
-in this Chrome profile. All three gradients use the same point thresholds.
+in this Chrome profile.
+
+Classic keeps low scores a pale blue-grey. Muted blue fades into peach
+around 300 points, then deepens to orange at 1,000 and red above that.
+Ocean and Ember use stronger colors earlier in the scale.
 
 ## Installation
 

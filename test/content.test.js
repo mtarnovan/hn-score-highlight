@@ -34,6 +34,14 @@ test('a story keeps its color alone, among ties, or next to an outlier', () => {
     assert.equal(new Set([low, mid, high].map(s => s.backgroundColor)).size, 3);
 });
 
+test('Classic keeps common scores muted and reserves red for high scores', () => {
+    const labels = [100, 250, 350, 1000, 2000].map(n => n + ' points');
+    assert.deepEqual(render(labels).map(style => style.backgroundColor), [
+        'rgb(220, 230, 236)', 'rgb(181, 205, 219)', 'rgb(241, 219, 197)',
+        'rgb(231, 123, 67)', 'rgb(190, 17, 30)',
+    ]);
+});
+
 test('handles singular labels, missing scores and the top of the scale', () => {
     assert.deepEqual(render([]), []);
     const [one, missing, cap, above] = render(['1 point', 'hidden', '4000 points', '9999 points'], true);

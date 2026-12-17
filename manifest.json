@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Hacker News Score Highlighter",
-  "version": "1.2",
+  "version": "1.2.1",
   "description": "Highlight Hacker News scores with a choice of three gradients and automatic text contrast.",
   "action": {
     "default_title": "Choose a score gradient",
