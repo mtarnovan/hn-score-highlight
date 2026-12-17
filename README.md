@@ -12,9 +12,10 @@ Click **Hacker News Score Highlighter** in Chrome’s Extensions menu. Pick
 (gold to plum). The selection updates open HN tabs and is saved locally
 in this Chrome profile.
 
-Classic keeps low scores a pale blue-grey. Muted blue fades into peach
-around 300 points, then deepens to orange at 1,000 and red above that.
-Ocean and Ember use stronger colors earlier in the scale.
+All three gradients keep everyday scores muted and use stronger colors
+above 1,000 points. Classic moves from blue-grey through peach to red,
+Ocean from pale mint through teal to navy, and Ember from sand through
+gold to plum.
 
 ## Installation
 

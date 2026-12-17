@@ -1,27 +1,18 @@
 const scorePalette = (() => {
     // Fixed point counts keep list and discussion badges identical. Wider
     // intervals at the top leave more of the gradient for everyday scores.
-    const vividStops = [0, 50, 125, 250, 500, 1000, 2000, 4000];
+    const stops = [0, 100, 250, 350, 600, 1000, 2000, 4000];
     const palettes = {
-        Classic: {
-            stops: [0, 100, 250, 350, 600, 1000, 2000, 4000],
-            colors: ['edf0ef', 'dce6ec', 'b5cddb', 'f1dbc5', 'edb783', 'e77b43', 'be111e', '880c1b'],
-        },
-        Ocean: {
-            stops: vividStops,
-            colors: ['defbee', '92ebd3', '42d2c8', '15aec7', '1986be', '265aaf', '263b89', '141f53'],
-        },
-        Ember: {
-            stops: vividStops,
-            colors: ['fff4c9', 'ffdc79', 'ffb436', 'ff8729', 'e94c23', 'bd203f', '851745', '4c1133'],
-        },
+        Classic: ['edf0ef', 'dce6ec', 'b5cddb', 'f1dbc5', 'edb783', 'e77b43', 'be111e', '880c1b'],
+        Ocean:   ['ecf1ed', 'd7e9e3', 'b6d9cd', 'a4d1cd', '71b9c3', '3994bc', '234d91', '141f53'],
+        Ember:   ['f3efe6', 'efe5d2', 'ead5ad', 'eac58c', 'e7a166', 'd66750', 'a32949', '4c1133'],
     };
     const names = Object.keys(palettes);
-    for (const palette of Object.values(palettes)) {
-        palette.colors = palette.colors.map(hex => hex.match(/../g).map(pair => parseInt(pair, 16)));
-    }
+    const colors = Object.fromEntries(names.map(name => [
+        name, palettes[name].map(hex => hex.match(/../g).map(pair => parseInt(pair, 16))),
+    ]));
 
-    function scoreColor(points, { stops, colors: ramp }) {
+    function scoreColor(points, ramp) {
         for (let i = 1; i < stops.length; i++) {
             const hi = stops[i];
             if (points > hi) continue;
@@ -44,7 +35,7 @@ const scorePalette = (() => {
 
     const nativeContrast = CSS.supports('color', 'contrast-color(red)');
     function paint(score, points, name) {
-        const rgb = scoreColor(points, palettes[name]);
+        const rgb = scoreColor(points, colors[name]);
         const background = `rgb(${rgb.join(', ')})`;
         score.style.backgroundColor = background;
         score.style.color = nativeContrast ? `contrast-color(${background})` : fallbackText(rgb);
