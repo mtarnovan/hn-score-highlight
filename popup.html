@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Score gradient</title>
+    <style>
+        body {
+            width: 288px;
+            padding: 14px;
+            margin: 0;
+            background: #f6f6ef;
+            color: #24221f;
+            font: 13px Verdana, sans-serif;
+            border-top: 4px solid #ff6600;
+        }
+        fieldset { margin: 0; padding: 0; border: 0; }
+        legend { font-weight: bold; font-size: 15px; padding: 0 0 4px; }
+        label {
+            display: grid;
+            grid-template-columns: 16px 1fr;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+            padding: 10px;
+            border: 1px solid #dcdcd3;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+        }
+        label:hover { border-color: #9c988e; }
+        label:has(:checked) { border-color: #df5c05; background: #fff9f3; }
+        label:focus-within { outline: 2px solid #2369b1; outline-offset: 1px; }
+        input { margin: 0; accent-color: #c54d00; }
+        .samples {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3px;
+            text-align: center;
+            font: 12px/18px Verdana, sans-serif;
+        }
+        #error { margin: 12px 0 0; color: #8a1020; }
+    </style>
+    <script defer src="palettes.js"></script>
+    <script defer src="popup.js"></script>
+</head>
+<body>
+    <fieldset>
+        <legend>Score gradient</legend>
+    </fieldset>
+    <p id="error" role="alert" hidden>Couldn’t save this gradient. Try again.</p>
+</body>
+</html>

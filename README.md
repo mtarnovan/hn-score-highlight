@@ -1,10 +1,26 @@
 # Hacker News Score highlight
 
-A dead-simple extension to highlight scores on HN
+The same score gets the same color on every Hacker News page. The gradient
+changes fastest in the first few hundred points and reaches its darkest shade
+at 4,000 points. Higher scores keep that color. Text switches between black
+and white using CSS `contrast-color()` with a fallback for older browsers.
 
-![HN Score highlight](./screenshot.png?raw=true "HN Score Highlight")
+## Choose a gradient
 
+Click **Hacker News Score Highlighter** in Chrome’s Extensions menu. Pick
+**Classic** (blue to red, the default), **Ocean** (mint to navy), or **Ember**
+(gold to plum). The selection updates open HN tabs and is saved locally
+in this Chrome profile. All three gradients use the same point thresholds.
 
 ## Installation
 
-Go to Extensions, enable Developer Mode, then click "Load unpacked extension"
+Extract [the latest release](https://github.com/mtarnovan/hn-score-highlight/releases/download/latest/release.zip)
+to a permanent folder. Open `chrome://extensions`, enable Developer mode,
+click **Load unpacked** and select the folder containing `manifest.json`.
+
+To update, replace the files in the same folder, click **Reload** on the
+extension card and refresh any open Hacker News tabs.
+
+## Tests
+
+Run `node --test` with Node.js 20 or newer. No packages are required.
